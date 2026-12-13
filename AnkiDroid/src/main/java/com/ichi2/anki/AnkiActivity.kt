@@ -625,11 +625,13 @@ open class AnkiActivity(
         )
 
     /** @see Window.setNavigationBarColor */
-    @Suppress("DEPRECATION", "API35 properly handle edge-to-edge")
     fun setNavigationBarColor(
         @AttrRes attr: Int,
     ) {
-        window.navigationBarColor = getColorFromAttr(this, attr)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            @Suppress("DEPRECATION", "API35 properly handle edge-to-edge")
+            window.navigationBarColor = getColorFromAttr(this, attr)
+        }
     }
 
     fun closeCollectionAndFinish() {

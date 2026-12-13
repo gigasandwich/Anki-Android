@@ -238,8 +238,6 @@ open class CardTemplateEditor : AnkiActivity(R.layout.activity_card_template_edi
 
         fragmented = binding.fragmentContainer?.isVisible == true
 
-        setNavigationBarColor(com.google.android.material.R.attr.colorSurfaceDim)
-
         // Disable the home icon
         enableToolbar()
         startLoadingCollection()
@@ -282,7 +280,14 @@ open class CardTemplateEditor : AnkiActivity(R.layout.activity_card_template_edi
     }
 
     private fun setupEdgeToEdge() {
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
+        val surfaceDim =
+            getColorFromAttr(
+                this,
+                com.google.android.material.R.attr.colorSurfaceDim,
+            )
+
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT), navigationBarStyle = SystemBarStyle.dark(surfaceDim))
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.templateEditorTop.root) { _, insets ->
             val constraints = insets.getInsets(systemBars() or displayCutout())
             findViewById<LinearLayout>(
